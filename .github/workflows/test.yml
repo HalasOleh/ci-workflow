@@ -1,0 +1,15 @@
+name: Hello
+
+On:
+  push:
+  pull_request:
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-lastes
+    steps: 
+     - uses: action/checkout@v6
+     - name: Привітатися
+      run: echo "Hello CI"
+     - name: Показати файл
+      run: ls -la
