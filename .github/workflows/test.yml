@@ -9,9 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps: 
      - uses: actions/checkout@v6
-     - name: Привітатися
-       run: echo "Hello CI"
-     - name: Зламатися
-       run: exit 1
-     - name: Показати файл
-       run: ls -la
+     - uses: actions/setup-python@v6
+       with:
+          python-version: 3.12
+     - name: Встановити тести
+       run: pip install pytest
+     - name: Запустити тести
+       run: pytest
