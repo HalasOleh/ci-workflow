@@ -11,5 +11,7 @@ jobs:
      - uses: actions/checkout@v6
      - name: Привітатися
        run: echo "Hello CI"
+     - name: Зламатися
+       run: exit 1
      - name: Показати файл
        run: ls -la
