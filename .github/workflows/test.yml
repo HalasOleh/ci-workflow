@@ -5,16 +5,34 @@ on:
   pull_request:
 
 jobs:
-  say-hello:
+  backend:
     runs-on: ubuntu-latest
     steps: 
      - uses: actions/checkout@v6
      - uses: actions/setup-python@v6
        with:
           python-version: 3.12
+          cache: 'pip'
      - name: Встановити requirements
        run: pip install -r requirements.txt
      - name: Запустити лінер
        run: ruff check .
      - name: Запустити тести
        run: pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - name: Встановити залежності
+        run: npm ci
+      - name: Зібрати фронтенд
+        run: npm run build
