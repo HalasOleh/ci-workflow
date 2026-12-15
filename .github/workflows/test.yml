@@ -12,11 +12,9 @@ jobs:
      - uses: actions/setup-python@v6
        with:
           python-version: 3.12
-     - name: Встановити лінер
-       run: pip install ruff
+     - name: Встановити requirements
+       run: pip install -r requirements.txt
      - name: Запустити лінер
        run: ruff check .
-     - name: Встановити тести
-       run: pip install pytest
      - name: Запустити тести
        run: pytest
