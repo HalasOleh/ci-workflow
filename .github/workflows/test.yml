@@ -1,4 +1,4 @@
-name: Hello
+name: CI Workflow
 
 on:
   push:
