@@ -2,3 +2,4 @@ pytest
 ruff
 django
 pytest-django
+python-dotenv
