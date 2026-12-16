@@ -3,3 +3,4 @@ ruff
 django
 pytest-django
 python-dotenv
+psycopg[binary]
